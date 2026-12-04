@@ -1,0 +1,38 @@
+{
+  "name": "dsh-plugin-mitsubishi-learning",
+  "version": "1.152.48",
+  "private": false,
+  "type": "module",
+  "description": "Adds the mitsubishi-plc-learning skill to DeepSeek Harness: Mitsubishi MELSEC PLC learning and engineering — FX3U/FX5U/iQ-F/iQ-R, GX Works2/3, ladder logic, MC/SLMP communication, positioning, and no-cost local tools. Windows.",
+  "keywords": [
+    "plc",
+    "dsh-plugin",
+    "dsh-skill",
+    "plc",
+    "mitsubishi",
+    "melsec"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "skills",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0"
+  }
+}

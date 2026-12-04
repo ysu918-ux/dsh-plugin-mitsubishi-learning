@@ -1,0 +1,176 @@
+{
+  "cases": [
+    {
+      "prompt": "FX5U 高速计数器数不准，编码器反馈对不上，帮我排查",
+      "should_trigger": true
+    },
+    {
+      "prompt": "GX Works3 里 FX5U 做定位，DRVI 不动作怎么查",
+      "should_trigger": true
+    },
+    {
+      "prompt": "三菱 PLC 用 MC 协议读 D100 怎么写，端口是多少",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Modbus RTU 从站 40001 地址映射，FX5U 读不到变频器频率",
+      "should_trigger": true
+    },
+    {
+      "prompt": "FX3U 和 FX5U 的 X Y 地址有什么区别",
+      "should_trigger": true
+    },
+    {
+      "prompt": "GX Simulator3 能不能用 SLMP 连 Python",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我找一个高速脉冲的 gx3 例子工程",
+      "should_trigger": true
+    },
+    {
+      "prompt": "MR-J4 伺服参数改完为什么不生效",
+      "should_trigger": true
+    },
+    {
+      "prompt": "用 gx3-mcp 列一下工程里有哪些程序",
+      "should_trigger": true
+    },
+    {
+      "prompt": "不依赖 WorkBuddy 挂载，直接跑三菱 MCP 只读自检",
+      "should_trigger": true
+    },
+    {
+      "prompt": "用 GX Works2 MCP 读一下工程里的梯形图",
+      "should_trigger": true
+    },
+    {
+      "prompt": "读一下本地 gx3 的梯形图文本",
+      "should_trigger": true
+    },
+    {
+      "prompt": "用 gx3-read 读一下练习1 的梯形图",
+      "should_trigger": true
+    },
+    {
+      "prompt": "multi-plc-agent 能不能统一驱动三菱和西门子",
+      "should_trigger": true
+    },
+    {
+      "prompt": "CC-Link 主站和从站参数怎么配对",
+      "should_trigger": true
+    },
+    {
+      "prompt": "FX5U 模拟量 Un\\G 缓冲地址怎么读",
+      "should_trigger": true
+    },
+    {
+      "prompt": "GX Works2 打开工程提示文件损坏",
+      "should_trigger": true
+    },
+    {
+      "prompt": "温度控制 PID 参数怎么整定",
+      "should_trigger": true
+    },
+    {
+      "prompt": "工具提示没报警是不是程序没问题",
+      "should_trigger": true
+    },
+    {
+      "prompt": "纯 CLI 能不能直接读 gx3",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这个三菱 MCP 能不能下载到真机",
+      "should_trigger": true
+    },
+    {
+      "prompt": "三菱空调不制冷怎么办",
+      "should_trigger": false
+    },
+    {
+      "prompt": "PLC 培训班怎么报名",
+      "should_trigger": false
+    },
+    {
+      "prompt": "Python requests 超时怎么设置",
+      "should_trigger": false
+    },
+    {
+      "prompt": "三菱 GX Works3 有没有官方 API 能用 Python 脚本改工程",
+      "should_trigger": true
+    },
+    {
+      "prompt": "GXW3Call.dll 是干什么的，能不能直接调用",
+      "should_trigger": true
+    },
+    {
+      "prompt": "S7-200 SMART 的 GET PUT 怎么配",
+      "should_trigger": false
+    },
+    {
+      "prompt": "MELSEC iQ-R 的 R04CPU 在 GX Works3 里怎么新建工程",
+      "should_trigger": true
+    },
+    {
+      "prompt": "iQ-F 系列 FX5UC 和 FX5U 有什么区别",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Q 系列的 PLC 还能用 GX Works2 吗",
+      "should_trigger": true
+    },
+    {
+      "prompt": "FX5UC 能不能做定位控制",
+      "should_trigger": true
+    },
+    {
+      "prompt": "MELSEC 上位机读值走什么协议",
+      "should_trigger": true
+    },
+    {
+      "prompt": "iQ-R 的 CC-Link 模块怎么配",
+      "should_trigger": true
+    },
+    {
+      "prompt": "TIA Portal V21 里 SCL 的 FB 怎么建",
+      "should_trigger": false
+    },
+    {
+      "prompt": "Excel 数据透视表怎么做",
+      "should_trigger": false
+    },
+    {
+      "prompt": "C 盘满了怎么清理",
+      "should_trigger": false
+    },
+    {
+      "prompt": "欧姆龙 NJ 系列怎么建工程",
+      "should_trigger": false
+    },
+    {
+      "prompt": "汇川 H5U 的定位指令怎么用",
+      "should_trigger": false
+    },
+    {
+      "prompt": "台达 AS228T 的 CANopen 怎么配",
+      "should_trigger": false
+    },
+    {
+      "prompt": "基恩士 KV-8000 怎么连上位机",
+      "should_trigger": false
+    },
+    {
+      "prompt": "倍福 TwinCAT3 的 PLC 项目怎么建",
+      "should_trigger": false
+    },
+    {
+      "prompt": "罗克韦尔 Micro850 的 PLC 编程",
+      "should_trigger": false
+    },
+    {
+      "prompt": "施耐德 M241 的 Modbus 地址怎么映射",
+      "should_trigger": false
+    }
+  ]
+}

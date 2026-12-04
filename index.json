@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Mitsubishi MELSEC PLC skill index",
+    "zh": "三菱 MELSEC PLC 技能索引"
+  },
+  "description": {
+    "en": "Community index for dsh-plugin-mitsubishi-learning.",
+    "zh": "dsh-plugin-mitsubishi-learning 的社区索引。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-mitsubishi-learning",
+      "title": "Mitsubishi MELSEC PLC skill",
+      "description": "Mitsubishi MELSEC PLC learning and engineering skill for DeepSeek Harness.",
+      "icon": "icons/dsh-plugin-mitsubishi-learning.svg",
+      "author": "Community contributor",
+      "repository": {
+        "url": "https://github.com/ysu918-ux/dsh-plugin-mitsubishi-learning"
+      },
+      "versions": [
+        {
+          "version": "1.152.48",
+          "publishTimestamp": 1796342400,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0"
+          }
+        }
+      ]
+    }
+  ]
+}

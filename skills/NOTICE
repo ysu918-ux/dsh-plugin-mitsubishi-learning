@@ -1,0 +1,65 @@
+# NOTICE — 第三方组件与许可
+
+本包（`mitsubishi-plc-learning`）自身以 MIT 发布（见 `LICENSE`）。下面列出它
+**引用**的第三方组件及其许可。**全部为外部引用，不随包分发**——包内没有它们的
+任何副本，只有调用路径与说明。
+
+## 一、第三方 MCP / CLI（能力来源，非本包代码）
+
+| 组件 | 许可 | 用途 | 是否随包分发 |
+|---|---|---|---|
+| `gx3-mcp`（LegnA12） | MIT | `.gx3` 读写、梯形图/标签/交叉引用，15 工具 | 否 |
+| `gxworks3-mcp-bridge`（coder007rahul） | MIT | GX Works3 UI Automation，7 工具 | 否 |
+| `gxworks2-mcp` | MIT | GX Works2 `.gxw` 读写，51 工具 | 否 |
+| `multi-plc-agent`（Wayan123） | Apache-2.0 | 多品牌统一 MCP，三菱后端 52 工具 | 否 |
+| `gxworks-agent`（Arienax） | **AGPL-3.0** | GX Works2 MCP + workbench，53 工具（`--local`） | 否 |
+
+**AGPL-3.0 特别说明**：`gxworks-agent` 是 AGPL-3.0。本包**不分发、不修改、不链接**
+它的代码，只通过 stdio 启动本机已安装的副本并按 MCP 协议调用——这是「独立进程
+通过网络/管道通信」的使用方式，不构成衍生作品。**如果你要把本包与它一起再分发，
+请自行确认 AGPL 义务**（提供源码、保留许可声明）。本包的 `SKILL.md` 与
+`references/ai-agent-governance.md` 已按「许可只认正文、星数不是质量分」逐项标注。
+
+**本机的装法变了，许可结论不变（2026-11-29）**：`gxworks-agent` 已从「源码装 +
+独立 `.venv-mcp`」换成上游发布的**官方预编译包**
+（`gxworks-agent-mcp.exe`，Windows x64，下载自上游 Release）。它装在
+`~/.workbuddy-ai/mcp-servers/gxworks-agent-bundle/`，**同样不在本包 zip 内**。
+换装法改变的是「怎么启动」，不改变「本包不分发它」：预编译包是 AGPL-3.0 的
+二进制分发形式，**再分发那个包的人要承担 AGPL 义务，不是本包**。本包只在
+`references/gx3-and-tools.md` 与 `scripts/mitsubishi_mcp_cli.py` 里记录启动路径。
+
+## 二、可选 Python 协议库（不预装）
+
+| 库 | 许可 | 导入名 | 是否随包分发 |
+|---|---|---|---|
+| `pymcprotocol` | MIT | `pymcprotocol` | 否 |
+| `aslmp` | Apache-2.0 | `aslmp` | 否 |
+| `plc-comm-slmp` | MIT | `slmp` | 否 |
+
+装没装以 `python scripts/check_mitsubishi_tools.py --json` 的 `python_libs` 为准，
+文档不写「已装」。
+
+## 三、随工作目录附带、但不在本包 zip 内
+
+- `../tools/py32/`：Windows 32 位嵌入式 Python 运行时（Python Software
+  Foundation License），用于加载 32 位 `GXW3Call.dll`。它位于包的**上一级目录**，
+  不进 `mitsubishi-plc-learning-*.zip`。
+
+## 四、官方资料（版权归三菱电机，不随包分发）
+
+- e-Manual 手册库（97 本 `.msql`，装在 `C:\ProgramData\MELSOFT\`）：本包只**只读
+  查询**，不复制、不导出正文。
+- GX Works3 / GX Works2 / GX Simulator3 / MX Component / `GXW3Call.dll`：只调用
+  本机已安装副本。MX Component 是商业授权软件，**本包不提供、不破解、不绕过授权**。
+- 手册正文引用（如端口公式、逻辑站号范围）以 `references/` 里的来源链接为准，
+  引用属合理使用，不构成再分发。
+
+## 五、已知的许可风险
+
+1. `gx3-cli-mcp`（`purinzan`）是 **source-available，非开源**：不可再分发、不可
+   SaaS 化。本包**按要求不安装、不集成**，只在 `references/evidence-ledger.md`
+   记录其能力边界。
+2. `gxworks-agent` 的 AGPL-3.0 与商业分发冲突时，替代方案是 `gxworks2-mcp`（MIT）
+   或本包自带的离线容器通道（`scripts/gx3_container.py`，MIT）。
+3. 三菱官方 Open Interface **不是公开 API 契约**：方法表是实测所得，随 GX Works3
+   版本变化，**不能作为对外承诺**。

@@ -1,0 +1,82 @@
+{
+  "schema": "mitsubishi-gx3-golden-multi/1",
+  "recorded_at": "2026-11-27",
+  "note": "冻结三类语法的实读事实。重录会接受当前解析结果为新基准，只在确认解析正确时重跑。工程被 GX Works3 保存后 SHA-256 会变，此时应重录而不是改断言。",
+  "verification": {
+    "reached": "read_only_project",
+    "not_reached": [
+      "native_compile",
+      "simulation_readback",
+      "real_machine"
+    ]
+  },
+  "projects": [
+    {
+      "path": "ModbusRtu/通信.gx3",
+      "purpose": "功能指令（ADPRW）",
+      "sha256": "14bacbecdfa28629b1c65be793a40b310602852a709deaf5f944b6926a9c1967",
+      "size": 481947,
+      "programs": [
+        {
+          "id": "435c4c9e2bef513e",
+          "kind": "LD",
+          "rungs": 3,
+          "end_present": true,
+          "instructions": [
+            "ADPRW"
+          ],
+          "devices": {
+            "SM": 3
+          }
+        }
+      ]
+    },
+    {
+      "path": "我的程序/模拟量输入.gx3",
+      "purpose": "浮点（INT2FLT/DEDIV）",
+      "sha256": "ed4c940ebd95a583d6dec4e0e04c97fb6a210413721bbfc7d62624941d6df3fa",
+      "size": 492502,
+      "programs": [
+        {
+          "id": "2439fc5282ad9057",
+          "kind": "LD",
+          "rungs": 1,
+          "end_present": true,
+          "instructions": [
+            "DEDIV",
+            "INT2FLT",
+            "MOV"
+          ],
+          "devices": {
+            "SM": 1
+          }
+        }
+      ]
+    },
+    {
+      "path": "三菱程序/三菱子程序.gx3",
+      "purpose": "子程序结构（CALL/FEND/SRET）",
+      "sha256": "53e4329dd0588d562dae3ccc0a092a6adc3b0bc7779c56598bfc66a4805b3c03",
+      "size": 503203,
+      "programs": [
+        {
+          "id": "4f941b84d4c71ab5",
+          "kind": "LD",
+          "rungs": 8,
+          "end_present": true,
+          "instructions": [
+            "CALL",
+            "FEND",
+            "SRET"
+          ],
+          "devices": {
+            "SM": 3,
+            "X": 2,
+            "Y": 4
+          }
+        }
+      ]
+    }
+  ],
+  "canonical_sha256": "fa3ea9ce5419e0e40e7881fc4e1404b7477ea203117f6a54e590b13934cfb462"
+}

@@ -1,0 +1,566 @@
+{
+  "schema": 1,
+  "note": "文档里的关键数字 ↔ 本机 e-Manual 原文。`doc` 是谁在说，`claim` 是说了什么，`manual`+`page`+`needle` 是手册里哪一页哪一句。`needle` 必须能在该页正文里逐字找到；比对时**去掉所有空白**，因为手册表格会把一格拆成好几行（`5007` / `138FH` / `名称` 各占一行）。`evals/test_claims.py` 负责把这张表跑一遍——换机没装手册库时跳过，不静默通过。",
+  "claims": [
+    {
+      "id": "port-5007",
+      "doc": "references/communication.md",
+      "claim": "GX Works3 连 iQ-R/iQ-L/MX 的 MELSOFT 连接是 TCP 5007（0x138F）",
+      "manual": "SH082170CHN",
+      "page": "text/36001.html",
+      "needle": "5007 138FH MELSOFT通信端口(TCP/IP)"
+    },
+    {
+      "id": "port-5006",
+      "doc": "references/communication.md",
+      "claim": "同一张表里 UDP 5006（0x138E）",
+      "manual": "SH082170CHN",
+      "page": "text/36001.html",
+      "needle": "5006 138EH MELSOFT通信端口(UDP/IP)"
+    },
+    {
+      "id": "port-5008",
+      "doc": "references/communication.md",
+      "claim": "UDP 5008（0x1390）是 MELSOFT 直接连接",
+      "manual": "SH082170CHN",
+      "page": "text/36001.html",
+      "needle": "5008 1390H MELSOFT直接连接用"
+    },
+    {
+      "id": "port-range",
+      "doc": "references/communication.md",
+      "claim": "FX5 自节点端口 1～5548、5570～65534",
+      "manual": "JY997D65001",
+      "page": "text/03000.html",
+      "needle": "1～5548、5570～65534"
+    },
+    {
+      "id": "port-reserved",
+      "doc": "references/communication.md",
+      "claim": "5549～5569 被系统占用，别指定",
+      "manual": "JY997D58901",
+      "page": "text/12000.html",
+      "needle": "5549～5569(15ADH～15C1H)已被系统使用"
+    },
+    {
+      "id": "sd6020",
+      "doc": "references/special-devices.md",
+      "claim": "SD6020 的名字是「数字输出值」，是 A/D 结果（只读）",
+      "manual": "JY997D58701",
+      "page": "text/2C012.html",
+      "needle": "SD6020、SD6060数字输出值"
+    },
+    {
+      "id": "sd6180",
+      "doc": "references/special-devices.md",
+      "claim": "SD6180 的名字是「数字输入值」，是 D/A 设定（读写）",
+      "manual": "JY997D58701",
+      "page": "text/2C012.html",
+      "needle": "SD6180数字输入值"
+    },
+    {
+      "id": "sd10084",
+      "doc": "references/communication.md",
+      "claim": "FX5 的 MELSOFT 连接 TCP 端口号存在 SD10084",
+      "manual": "JY997D58701",
+      "page": "text/2C016.html",
+      "needle": "MELSOFT连接TCP端口编号"
+    },
+    {
+      "id": "latch-fx5u",
+      "doc": "references/manual-index-notes.md",
+      "claim": "FX5U/FX5UC 的 M 出厂锁存范围 M500～M7679",
+      "manual": "JY997D58701",
+      "page": "text/12001.html",
+      "needle": "M500～M7679"
+    },
+    {
+      "id": "latch-fx5s",
+      "doc": "references/manual-index-notes.md",
+      "claim": "FX5S 的 M 出厂锁存范围 M384～M1999",
+      "manual": "JY997D58701",
+      "page": "text/12001.html",
+      "needle": "M384～M1999"
+    },
+    {
+      "id": "x-iqr-12288",
+      "doc": "references/model-matrix.md",
+      "claim": "iQ-R R04 以上的 X 到 X0～X2FFF（12288 点）",
+      "manual": "SH081316CHN",
+      "page": "text/0D000.html",
+      "needle": "X0～X2FFF(12288点)"
+    },
+    {
+      "id": "x-iqr-8192",
+      "doc": "references/model-matrix.md",
+      "claim": "iQ-R R00/R01/R02 的 X 到 X0～X1FFF（8192 点）",
+      "manual": "SH081316CHN",
+      "page": "text/0D000.html",
+      "needle": "X0～X1FFF(8192点)"
+    },
+    {
+      "id": "x-fx5-octal",
+      "doc": "references/communication.md",
+      "claim": "FX5 的 X 上限是 X0～X1777（8 进制，没有 8/9）",
+      "manual": "JY997D58701",
+      "page": "text/08003.html",
+      "needle": "X0～X1777"
+    },
+    {
+      "id": "prog-cap-default",
+      "doc": "references/model-matrix.md",
+      "claim": "FX5U/FX5UC 程序容量默认 64000 步",
+      "manual": "JY997D58701",
+      "page": "text/05001.html",
+      "needle": "•64000步•128000步"
+    },
+    {
+      "id": "prog-cap-max",
+      "doc": "references/model-matrix.md",
+      "claim": "FX5U/FX5UC 程序容量可设 128000 步",
+      "manual": "JY997D58701",
+      "page": "text/05001.html",
+      "needle": "选择了128000步时动作将发生"
+    },
+    {
+      "id": "prog-cap-fw",
+      "doc": "references/model-matrix.md",
+      "claim": "固件低于 1.100 的 CPU 模块不得写入超过 64000 步的程序",
+      "manual": "JY997D58701",
+      "page": "text/05001.html",
+      "needle": "固件版本低于“1.100”的CPU模块，请勿写入超过64000步"
+    },
+    {
+      "id": "slmp-points",
+      "doc": "references/communication.md",
+      "claim": "FX5 SLMP FB 的位单位点数上限是 1～3972",
+      "manual": "JY997D65001",
+      "page": "text/03004.html",
+      "needle": "1～3972"
+    },
+    {
+      "id": "c056",
+      "doc": "references/communication.md",
+      "claim": "0xC056 是「超过最大地址」，不是「点数太多」",
+      "manual": "SH082170CHN",
+      "page": "text/2D003.html",
+      "needle": "写入和读取请求超过最大地址"
+    },
+    {
+      "id": "int-fx5-range",
+      "doc": "references/interrupt-pointers.md",
+      "claim": "FX5 的模块中断指针是 I50～I177",
+      "manual": "JY997D58701",
+      "page": "text/06008.html",
+      "needle": "I50～I177"
+    },
+    {
+      "id": "int-iqr-module",
+      "doc": "references/interrupt-pointers.md",
+      "claim": "iQ-R 的 I0～I15 是「来自于模块的中断」",
+      "manual": "SH081316CHN",
+      "page": "text/1A00C.html",
+      "needle": "来自于模块的中断"
+    },
+    {
+      "id": "frame-code",
+      "doc": "references/communication.md",
+      "claim": "「通信数据代码」OFF=二进制、ON=ASCII，与帧格式是两个维度",
+      "manual": "BCNP59990361",
+      "page": "text/03007.html",
+      "needle": "OFF: 二进制代码"
+    },
+    {
+      "id": "d-range",
+      "doc": "references/manual-index-notes.md",
+      "claim": "FX5 的 D 上限是 D0～D7999",
+      "manual": "JY997D58701",
+      "page": "text/08003.html",
+      "needle": "D0～D7999"
+    },
+    {
+      "id": "m-high",
+      "doc": "references/manual-index-notes.md",
+      "claim": "FX5S/FX5U/FX5UC 的 M 上限是 M0～M32767",
+      "manual": "JY997D58701",
+      "page": "text/08003.html",
+      "needle": "M0～M32767"
+    },
+    {
+      "id": "m-low",
+      "doc": "references/manual-index-notes.md",
+      "claim": "FX5UJ 的 M 上限是 M0～M7679",
+      "manual": "JY997D58701",
+      "page": "text/08003.html",
+      "needle": "M0～M7679"
+    },
+    {
+      "id": "sd6020-alias",
+      "doc": "references/pitfalls.md",
+      "claim": "SD6020 在 29000 段写作「ch1 的 A/D 转换后的输入数据」——同一地址两个名字，且点明是通道 1",
+      "manual": "JY997D58701",
+      "page": "text/29000.html",
+      "needle": "SD6020(ch1的A/D转换后的输入数据)"
+    },
+    {
+      "id": "sd5500",
+      "doc": "references/communication.md",
+      "claim": "FX5U 轴1 的定位当前地址（用户单位）低位在 SD5500",
+      "manual": "JY997D58701",
+      "page": "text/2C011.html",
+      "needle": "定位当前地址(用户单位)[低位]"
+    },
+    {
+      "id": "sd10086",
+      "doc": "references/communication.md",
+      "claim": "SD10086 是 MELSOFT 直接连接端口编号",
+      "manual": "JY997D58701",
+      "page": "text/2C016.html",
+      "needle": "MELSOFT直接连接端口编号"
+    },
+    {
+      "id": "sm400",
+      "doc": "references/special-devices.md",
+      "claim": "SM400 是「始终 ON」，FX5S/FX5UJ/FX5U/FX5UC 全支持",
+      "manual": "JY997D58701",
+      "page": "text/2B003.html",
+      "needle": "SM400始终ON"
+    },
+    {
+      "id": "sm8000",
+      "doc": "references/special-devices.md",
+      "claim": "SM8000 是 RUN 监视常开触点：OFF=STOP 时、ON=RUN 时",
+      "manual": "JY997D58701",
+      "page": "text/2B011.html",
+      "needle": "SM8000RUN监视、常开触点"
+    },
+    {
+      "id": "int-fx5-input",
+      "doc": "references/interrupt-pointers.md",
+      "claim": "FX5 的 I0～I15 是输入中断（有/无延迟）指针",
+      "manual": "JY997D58701",
+      "page": "text/06008.html",
+      "needle": "I0～I15是在CPU模块的输入中断"
+    },
+    {
+      "id": "int-fx5-hsc",
+      "doc": "references/interrupt-pointers.md",
+      "claim": "FX5 的 I16～I23 是高速比较一致中断",
+      "manual": "JY997D58701",
+      "page": "text/06008.html",
+      "needle": "高速比较一致中断I16～I23"
+    },
+    {
+      "id": "int-fx5-timer",
+      "doc": "references/interrupt-pointers.md",
+      "claim": "FX5 的 I28～I31 是内部定时器（恒定周期）中断",
+      "manual": "JY997D58701",
+      "page": "text/06008.html",
+      "needle": "通过内部定时器进行的中断I28～I31"
+    },
+    {
+      "id": "int-fx5-module",
+      "doc": "references/interrupt-pointers.md",
+      "claim": "FX5 的 I50～I177 是来自模块的中断",
+      "manual": "JY997D58701",
+      "page": "text/06008.html",
+      "needle": "来自模块的中断I50～I177"
+    },
+    {
+      "id": "int-iqr-upper",
+      "doc": "references/interrupt-pointers.md",
+      "claim": "iQ-R 的模块中断上界是 I1023",
+      "manual": "SH081316CHN",
+      "page": "text/1A00C.html",
+      "needle": "I50～I1023"
+    },
+    {
+      "id": "r04-cap",
+      "doc": "references/model-matrix.md",
+      "claim": "R04CPU 程序容量 40K 步 = 160K 字节",
+      "manual": "SH082489CHN",
+      "page": "text/0A000.html",
+      "needle": "40K步(160K字节)"
+    },
+    {
+      "id": "r120-cap",
+      "doc": "references/model-matrix.md",
+      "claim": "R120CPU 程序容量 1200K 步 = 4800K 字节",
+      "manual": "SH082489CHN",
+      "page": "text/0A000.html",
+      "needle": "1200K步(4800K字节)"
+    },
+    {
+      "id": "ad-ch2",
+      "doc": "references/pitfalls.md",
+      "claim": "SD6060 是通道 2 的 A/D 转换结果（R24 的 AD2 映射就靠这一条）",
+      "manual": "JY997D58701",
+      "page": "text/29000.html",
+      "needle": "SD6060(ch2的A/D转换后的输入数据)"
+    },
+    {
+      "id": "da-ch1",
+      "doc": "references/pitfalls.md",
+      "claim": "SD6180 是通道 1 的 D/A 输出设定数据（R24 的 DA1 映射）",
+      "manual": "JY997D58701",
+      "page": "text/29000.html",
+      "needle": "SD6180(通道1的输出设定数据)"
+    },
+    {
+      "id": "axis-pulse-offset",
+      "doc": "scripts/review_program.py",
+      "claim": "FX5 定位的脉冲输出点固定为 Y(轴编号-1)：轴1→Y0 … 轴4→Y3",
+      "manual": "JY997D58701",
+      "page": "text/23000.html",
+      "needle": "固定为轴编号-1的输出软元件(Y)"
+    },
+    {
+      "id": "axis-pulse-led",
+      "doc": "scripts/review_program.py",
+      "claim": "手册 35.1 的 LED 表逐轴列出脉冲输出端：轴1 Y0 / 轴2 Y1 / 轴3 Y2 / 轴4 Y3",
+      "manual": "JY997D58701",
+      "page": "text/27000.html",
+      "needle": "脉冲输出端PULSE(脉冲串)Y0Y1Y2Y3"
+    },
+    {
+      "id": "port-5554",
+      "doc": "references/communication.md",
+      "claim": "FX5 EtherNet/IP 模块的 MELSOFT 通信端口是 TCP 5554（0x15B1）",
+      "manual": "SH082710CHN",
+      "page": "text/11001.html",
+      "needle": "5554 15B1H MELSOFT通信端口(TCP/IP)"
+    },
+    {
+      "id": "port-5555",
+      "doc": "references/communication.md",
+      "claim": "同表 UDP 侧是 5555（0x15B2）",
+      "manual": "SH082710CHN",
+      "page": "text/11001.html",
+      "needle": "5555 15B2H MELSOFT通信端口(UDP/IP)"
+    },
+    {
+      "id": "port-range-eip",
+      "doc": "references/communication.md",
+      "claim": "FX5 EtherNet/IP 模块可指定的端口是 1～2221、2223～5548、5570～44817、44819～49511（2222 与 44818 不在内）",
+      "manual": "SH082710CHN",
+      "page": "text/11001.html",
+      "needle": "1～2221、2223～5548、5570～44817、44819～49511"
+    },
+    {
+      "id": "dev-sd0",
+      "doc": "references/error-codes.md",
+      "claim": "SD0 存最新自诊断出错代码（R，读取专用）",
+      "manual": "JY997D58701",
+      "page": "text/2C001.html",
+      "needle": "SD0最新自诊断出错代码最新自诊断出错代码将被存储。"
+    },
+    {
+      "id": "dev-sm0",
+      "doc": "references/error-codes.md",
+      "claim": "SM0 = 最新自诊断出错（包括报警器 ON）",
+      "manual": "JY997D58701",
+      "page": "text/2B000.html",
+      "needle": "SM0最新自诊断出错(包括报警器ON)"
+    },
+    {
+      "id": "dev-sm1",
+      "doc": "references/error-codes.md",
+      "claim": "SM1 = 最新自诊断出错（不包括报警器 ON）",
+      "manual": "JY997D58701",
+      "page": "text/2B000.html",
+      "needle": "SM1最新自诊断出错(不包括报警器ON)"
+    },
+    {
+      "id": "dev-sm50",
+      "doc": "references/error-codes.md",
+      "claim": "SM50 是「出错解除」（R/W，写它请求清错），不是「发生出错」",
+      "manual": "JY997D58701",
+      "page": "text/2B000.html",
+      "needle": "SM50出错解除"
+    },
+    {
+      "id": "dev-sm56",
+      "doc": "references/error-codes.md",
+      "claim": "SM56 = 运算出错（ON 表示有运算错误）",
+      "manual": "JY997D58701",
+      "page": "text/2B000.html",
+      "needle": "SM56运算出错"
+    },
+    {
+      "id": "dev-sm8004",
+      "doc": "references/error-codes.md",
+      "claim": "SM8004 = 发生出错（判「有没有错」该看它，不是 SM50）",
+      "manual": "JY997D58701",
+      "page": "text/2B011.html",
+      "needle": "SM8004发生出错"
+    },
+    {
+      "id": "dev-sd8067",
+      "doc": "references/error-codes.md",
+      "claim": "SD8067 存运算出错的出错代码编号",
+      "manual": "JY997D58701",
+      "page": "text/2C014.html",
+      "needle": "SD8067运算出错的出错代码编号"
+    },
+    {
+      "id": "err-1080h",
+      "doc": "references/error-codes.md",
+      "claim": "1080H = 超过ROM写入次数（数据存储器写入超 2 万次），处理是更换 CPU 模块",
+      "manual": "JY997D58701",
+      "page": "text/2D005.html",
+      "needle": "1080H超过ROM写入次数•至数据存储器的写入次数超过2万次。"
+    },
+    {
+      "id": "err-1821h",
+      "doc": "references/error-codes.md",
+      "claim": "1821H～182CH = 轴1～12 RUN 中写入出错",
+      "manual": "JY997D58701",
+      "page": "text/2D005.html",
+      "needle": "1821H～182CH轴1～12RUN中写入出错"
+    },
+    {
+      "id": "err-3400h",
+      "doc": "references/error-codes.md",
+      "claim": "3400H = 运算出错，原因是应用指令中除数输入为 0",
+      "manual": "JY997D58701",
+      "page": "text/2D005.html",
+      "needle": "3400H运算出错•应用指令中除数输入为0。"
+    },
+    {
+      "id": "dev-sm8031",
+      "doc": "references/special-devices.md",
+      "claim": "SM8031 = 非锁存存储器全部清除，写它清非锁存区（R/W）",
+      "manual": "JY997D58701",
+      "page": "text/2B011.html",
+      "needle": "非锁存存储器全部清除"
+    },
+    {
+      "id": "dev-sm8032",
+      "doc": "references/special-devices.md",
+      "claim": "SM8032 = 锁存存储器全部清除（R/W）",
+      "manual": "JY997D58701",
+      "page": "text/2B011.html",
+      "needle": "锁存存储器全部清除"
+    },
+    {
+      "id": "dev-sm8033",
+      "doc": "references/special-devices.md",
+      "claim": "SM8033 = RUN → STOP 时的存储器保持功能（R/W）",
+      "manual": "JY997D58701",
+      "page": "text/2B011.html",
+      "needle": "存储器保持功能"
+    },
+    {
+      "id": "dev-sm8034",
+      "doc": "references/special-devices.md",
+      "claim": "SM8034 = 禁止全部输出（R/W）",
+      "manual": "JY997D58701",
+      "page": "text/2B011.html",
+      "needle": "禁止全部输出"
+    },
+    {
+      "id": "dev-sm8039",
+      "doc": "references/special-devices.md",
+      "claim": "SM8039 = 恒定扫描模式，时间在 SD8039（R/W）",
+      "manual": "JY997D58701",
+      "page": "text/2B011.html",
+      "needle": "恒定扫描模式"
+    },
+    {
+      "id": "dev-sm8050",
+      "doc": "references/special-devices.md",
+      "claim": "SM8050～SM8055 = I0～I5 禁止中断（输入中断），6 位对 6 个指针",
+      "manual": "JY997D58701",
+      "page": "text/2B011.html",
+      "needle": "I0～5禁止中断(输入中断)"
+    },
+    {
+      "id": "dev-sm8059",
+      "doc": "references/special-devices.md",
+      "claim": "SM8059 一位管 I16～I23 八个指针（高速比较一致中断）",
+      "manual": "JY997D58701",
+      "page": "text/2B011.html",
+      "needle": "I16～I23禁止中断(高速比较一致中断)"
+    },
+    {
+      "id": "dev-sd8001",
+      "doc": "references/special-devices.md",
+      "claim": "SD8001 = 可编程控制器类型及系统版本，离线判型号的旁证（R）",
+      "manual": "JY997D58701",
+      "page": "text/2C014.html",
+      "needle": "可编程控制器类型及系统版本"
+    },
+    {
+      "id": "dev-sd8010",
+      "doc": "references/special-devices.md",
+      "claim": "SD8010 = 扫描时间当前值（0.1ms 单位，R）",
+      "manual": "JY997D58701",
+      "page": "text/2C014.html",
+      "needle": "扫描时间当前值"
+    },
+    {
+      "id": "dev-sd8013",
+      "doc": "references/special-devices.md",
+      "claim": "SD8013 = RTC 用「秒」，SD8013～SD8019 是 7 个连续字（R/W）",
+      "manual": "JY997D58701",
+      "page": "text/2C014.html",
+      "needle": "RTC用：秒"
+    },
+    {
+      "id": "dev-sd8063",
+      "doc": "references/special-devices.md",
+      "claim": "SD8063 = 串行通信出错代码（通道1，R）",
+      "manual": "JY997D58701",
+      "page": "text/2C014.html",
+      "needle": "串行通信出错代码(通道1)"
+    },
+    {
+      "id": "dev-sm8040",
+      "doc": "references/special-devices.md",
+      "claim": "SM8040～SM8047 = STL 用（禁止转移 / 自动运行开始 / 起始脉冲 / 原点回归…）",
+      "manual": "JY997D58701",
+      "page": "text/2B011.html",
+      "needle": "SM8040STL用：禁止转移"
+    },
+    {
+      "id": "dev-sm8048",
+      "doc": "references/special-devices.md",
+      "claim": "SM8048 = 报警器动作 / SM8049 = ON报警器最小编号有效",
+      "manual": "JY997D58701",
+      "page": "text/2B011.html",
+      "needle": "SM8048报警器动作SM8049为ON且任意报警器(F)ON时为ON"
+    },
+    {
+      "id": "dev-sm8056",
+      "doc": "references/special-devices.md",
+      "claim": "SM8056～SM8058 = I28～I30 禁止中断（通过内部定时器）",
+      "manual": "JY997D58701",
+      "page": "text/2B011.html",
+      "needle": "SM8056～SM8058I28～30禁止中断(通过内部定时器进行的中断)"
+    },
+    {
+      "id": "dev-sd8000",
+      "doc": "references/special-devices.md",
+      "claim": "SD8000 = 看门狗定时器（R/W）",
+      "manual": "JY997D58701",
+      "page": "text/2C014.html",
+      "needle": "SD8000看门狗定时器看门狗定时器将被存储"
+    },
+    {
+      "id": "remote-password",
+      "doc": "references/communication.md",
+      "claim": "FX5 支持远程口令，SD10270/SD10271 给出锁定状态",
+      "manual": "JY997D58701",
+      "page": "text/2C016.html",
+      "needle": "远程口令锁定状态"
+    },
+    {
+      "id": "ip-filter",
+      "doc": "references/communication.md",
+      "claim": "FX5 支持 IP 过滤器，按源 IP 切断非法访问",
+      "manual": "JY997D58701",
+      "page": "text/16000.html",
+      "needle": "IP过滤器功能"
+    }
+  ]
+}

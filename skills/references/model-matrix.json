@@ -1,0 +1,398 @@
+{
+  "schema": 1,
+  "retrieved": "2026-11-28；2026-11-29 复核 FX5U/FX5UC 程序容量与 iQ-R I/O 点数口径；2026-11-29 补 R00CPU / R01CPU / R02CPU（程序容量见 SH082489CHN-H 0A000，软元件范围见 SH081316CHN-S 0D000，SD 槽与 I/O 点数见产品页）",
+  "caveat": "只收三菱官方产品页 / 官方 FAQ / **本机 e-Manual 正文**能直接引的事实。标「未列出」表示该来源没写这一项，**不等于没有**——不要拿缺省当否定证据。同一个字段可能有两个口径（如「程序容量」的出厂默认值与可设上限）：格子里写 `64000 步（默认，可设上限 128000 步）`，带 `※` 的格子把附注条件写在表下。",
+  "sources": {
+    "iqf-cpu": {
+      "title": "MELSEC iQ-F series CPU module（产品规格页，FX5U / FX5UC / FX5UJ / FX5S 四段）",
+      "url": "https://sg.mitsubishielectric.com/fa/products/cnt/plcf/pmerit/cpu/index.html"
+    },
+    "iqf-eth": {
+      "title": "MELSEC iQ-F series Ethernet（SLMP server 3E/1E、连接数）",
+      "url": "https://sg.mitsubishielectric.com/fa/products/cnt/plcf/pmerit/communication/ethernet.html"
+    },
+    "faq-39333": {
+      "title": "FAQ 39333：FX5S CPU module 使用数据记录功能需要 FX5-SDCD 与 SD 卡",
+      "url": "https://fa-faq.mitsubishielectric.com/faq/show/39333"
+    },
+    "iqr-cpu": {
+      "title": "MELSEC iQ-R series Programmable controller CPU module specifications（程序容量、以太网端口、I/O 点数）",
+      "url": "https://www.mitsubishielectric.com/fa/products/cnt/plcr/pmerit/cpu/cpu.html"
+    },
+    "fx5-manual": {
+      "title": "MELSEC iQ-F FX5 用户手册（应用篇）3.2 程序容量设置：64000 步（默认）/ 128000 步（可设）",
+      "manual": "JY997D58701-AA",
+      "page": "05001"
+    },
+    "gxw3": {
+      "title": "GX Works3 产品功能页（对应 iQ-R / iQ-F / iQ-L / MX）",
+      "url": "https://www.mitsubishielectric.com/fa/products/cnt/plceng/smerit/gx_works3/index.html"
+    },
+    "iqr-manual": {
+      "title": "MELSEC iQ-R 可编程控制器CPU模块用户手册 硬件规格（程序容量按机型：10K/15K/20K/40K/80K/160K/320K/1200K 步，括号内为字节数）",
+      "manual": "SH082489CHN-H",
+      "page": "0A000"
+    }
+  },
+  "features": {
+    "software": "工程软件",
+    "program_memory": "程序容量",
+    "cpu_points": "CPU 本体点数",
+    "builtin_analog": "内置模拟量",
+    "sd_slot": "内置 SD 槽",
+    "builtin_rs485": "内置 RS-485",
+    "builtin_usb": "内置 USB",
+    "positioning": "内置定位",
+    "hsc": "内置高速计数",
+    "ethernet": "内置以太网",
+    "slmp_frames": "SLMP 帧型",
+    "ethernet_connections": "以太网连接数",
+    "io_points_xy": "I/O 点数（X/Y）"
+  },
+  "models": {
+    "FX5U": {
+      "family": "iQ-F",
+      "source": "iqf-cpu",
+      "facts": {
+        "software": {
+          "value": "GX Works3",
+          "source": "gxw3"
+        },
+        "program_memory": {
+          "value": "64000 步",
+          "source": "fx5-manual",
+          "qualifier": "默认",
+          "max": {
+            "value": "128000 步",
+            "source": "fx5-manual",
+            "note": "需固件 ≥1.100，且执行时间变长"
+          },
+          "note": "产品页的 128k steps 是可设上限，不是出厂容量"
+        },
+        "cpu_points": "32 / 64 / 80 点",
+        "builtin_analog": "A/D 2ch 12 位 + D/A 1ch 12 位",
+        "sd_slot": "有（最大 16GB）",
+        "builtin_rs485": "有",
+        "builtin_usb": {
+          "value": null,
+          "note": "产品页 FX5U 段未列出 USB 端口"
+        },
+        "positioning": "4 轴 200 kHz 脉冲输出",
+        "hsc": "最大 8ch 200 kHz（FX5U-32M：6ch 200 kHz + 2ch 10 kHz）",
+        "ethernet": "10BASE-T / 100BASE-TX",
+        "slmp_frames": {
+          "value": "3E / 1E",
+          "source": "iqf-eth"
+        },
+        "ethernet_connections": {
+          "value": "8（MELSOFT 首台不计入）",
+          "source": "iqf-eth"
+        }
+      }
+    },
+    "FX5UC": {
+      "family": "iQ-F",
+      "source": "iqf-cpu",
+      "facts": {
+        "software": {
+          "value": "GX Works3",
+          "source": "gxw3"
+        },
+        "program_memory": {
+          "value": "64000 步",
+          "source": "fx5-manual",
+          "qualifier": "默认",
+          "max": {
+            "value": "128000 步",
+            "source": "fx5-manual",
+            "note": "需固件 ≥1.100，且执行时间变长"
+          },
+          "note": "产品页的 128k steps 是可设上限，不是出厂容量"
+        },
+        "cpu_points": "32 / 64 / 96 点",
+        "builtin_analog": {
+          "value": null,
+          "note": "产品页 FX5UC 段未列出内置模拟量"
+        },
+        "sd_slot": "有（最大 16GB）",
+        "builtin_rs485": "有",
+        "builtin_usb": {
+          "value": null,
+          "note": "产品页 FX5UC 段未列出 USB 端口"
+        },
+        "positioning": "4 轴 200 kHz 脉冲输出",
+        "hsc": "最大 8ch 200 kHz（FX5UC-32M：6ch 200 kHz + 2ch 10 kHz）",
+        "ethernet": "10BASE-T / 100BASE-TX",
+        "slmp_frames": {
+          "value": "3E / 1E",
+          "source": "iqf-eth"
+        },
+        "ethernet_connections": {
+          "value": "8（MELSOFT 首台不计入）",
+          "source": "iqf-eth"
+        }
+      }
+    },
+    "FX5UJ": {
+      "family": "iQ-F",
+      "source": "iqf-cpu",
+      "facts": {
+        "software": {
+          "value": "GX Works3",
+          "source": "gxw3"
+        },
+        "program_memory": "48K 步",
+        "cpu_points": "24 / 40 / 60 点",
+        "builtin_analog": {
+          "value": null,
+          "note": "产品页 FX5UJ 段未列出内置模拟量"
+        },
+        "sd_slot": "有（最大 16GB）",
+        "builtin_rs485": {
+          "value": null,
+          "note": "产品页 FX5UJ 段未列出 RS-485"
+        },
+        "builtin_usb": "Mini-B（最大 12 Mbps）",
+        "positioning": "3 轴 200 kHz 脉冲输出",
+        "hsc": "4ch 200 kHz + 4ch 10 kHz",
+        "ethernet": "10BASE-T / 100BASE-TX",
+        "slmp_frames": {
+          "value": "3E / 1E",
+          "source": "iqf-eth"
+        },
+        "ethernet_connections": {
+          "value": "8（MELSOFT 首台不计入）",
+          "source": "iqf-eth"
+        }
+      }
+    },
+    "FX5S": {
+      "family": "iQ-F",
+      "source": "iqf-cpu",
+      "facts": {
+        "software": {
+          "value": "GX Works3",
+          "source": "gxw3"
+        },
+        "program_memory": "48K 步",
+        "cpu_points": "30 / 40 / 60 点",
+        "builtin_analog": {
+          "value": null,
+          "note": "产品页 FX5S 段未列出内置模拟量"
+        },
+        "sd_slot": {
+          "value": "无内置槽；数据记录需 FX5-SDCD + SD 卡",
+          "source": "faq-39333"
+        },
+        "builtin_rs485": {
+          "value": null,
+          "note": "产品页 FX5S 段未列出 RS-485"
+        },
+        "builtin_usb": "Mini-B（最大 12 Mbps）",
+        "positioning": "4 轴 100 kHz 脉冲输出",
+        "hsc": "4ch 100 kHz + 4ch 10 kHz",
+        "ethernet": "10BASE-T / 100BASE-TX",
+        "slmp_frames": {
+          "value": "3E / 1E",
+          "source": "iqf-eth"
+        },
+        "ethernet_connections": {
+          "value": "8（MELSOFT 首台不计入）",
+          "source": "iqf-eth"
+        }
+      }
+    },
+    "R00CPU": {
+      "family": "iQ-R",
+      "source": "iqr-cpu",
+      "facts": {
+        "software": {
+          "value": "GX Works3",
+          "source": "gxw3"
+        },
+        "program_memory": {
+          "value": "10K 步",
+          "source": "iqr-manual"
+        },
+        "sd_slot": {
+          "value": "无（不支持 SD 存储卡；也不支持扩展 SRAM 卡盒与数据记录）",
+          "source": "iqr-cpu"
+        },
+        "ethernet": "100BASE-TX / 10BASE-T",
+        "io_points_xy": {
+          "value": "4096",
+          "source": "iqr-cpu",
+          "note": "物理 I/O 点数，不是 X/Y 上限；软元件范围分两档：R00–R02 是 X0～X1FFF / Y0～Y1FFF，R04 及以上是 X0～X2FFF / Y0～Y2FFF（SH081316CHN-S 0D000）"
+        }
+      }
+    },
+    "R01CPU": {
+      "family": "iQ-R",
+      "source": "iqr-cpu",
+      "facts": {
+        "software": {
+          "value": "GX Works3",
+          "source": "gxw3"
+        },
+        "program_memory": {
+          "value": "15K 步",
+          "source": "iqr-manual"
+        },
+        "sd_slot": {
+          "value": "有",
+          "source": "iqr-cpu"
+        },
+        "ethernet": "100BASE-TX / 10BASE-T",
+        "io_points_xy": {
+          "value": "4096",
+          "source": "iqr-cpu",
+          "note": "物理 I/O 点数，不是 X/Y 上限；软元件范围分两档：R00–R02 是 X0～X1FFF / Y0～Y1FFF，R04 及以上是 X0～X2FFF / Y0～Y2FFF（SH081316CHN-S 0D000）"
+        }
+      }
+    },
+    "R02CPU": {
+      "family": "iQ-R",
+      "source": "iqr-cpu",
+      "facts": {
+        "software": {
+          "value": "GX Works3",
+          "source": "gxw3"
+        },
+        "program_memory": {
+          "value": "20K 步",
+          "source": "iqr-manual"
+        },
+        "sd_slot": {
+          "value": "有",
+          "source": "iqr-cpu"
+        },
+        "ethernet": "100BASE-TX / 10BASE-T",
+        "io_points_xy": {
+          "value": "4096",
+          "source": "iqr-cpu",
+          "note": "物理 I/O 点数，不是 X/Y 上限；软元件范围分两档：R00–R02 是 X0～X1FFF / Y0～Y1FFF，R04 及以上是 X0～X2FFF / Y0～Y2FFF（SH081316CHN-S 0D000）"
+        }
+      }
+    },
+    "R04CPU": {
+      "family": "iQ-R",
+      "source": "iqr-cpu",
+      "facts": {
+        "software": {
+          "value": "GX Works3",
+          "source": "gxw3"
+        },
+        "program_memory": {
+          "value": "40K 步",
+          "source": "iqr-manual"
+        },
+        "sd_slot": {
+          "value": "有",
+          "source": "iqr-cpu"
+        },
+        "ethernet": "100BASE-TX / 10BASE-T",
+        "io_points_xy": {
+          "value": "4096",
+          "source": "iqr-cpu",
+          "note": "物理 I/O 点数，不是 X/Y 上限；软元件范围分两档：R00–R02 是 X0～X1FFF / Y0～Y1FFF，R04 及以上是 X0～X2FFF / Y0～Y2FFF（SH081316CHN-S 0D000）"
+        }
+      }
+    },
+    "R08CPU": {
+      "family": "iQ-R",
+      "source": "iqr-cpu",
+      "facts": {
+        "software": {
+          "value": "GX Works3",
+          "source": "gxw3"
+        },
+        "program_memory": {
+          "value": "80K 步",
+          "source": "iqr-manual"
+        },
+        "sd_slot": {
+          "value": "有",
+          "source": "iqr-cpu"
+        },
+        "ethernet": "100BASE-TX / 10BASE-T",
+        "io_points_xy": {
+          "value": "4096",
+          "source": "iqr-cpu",
+          "note": "物理 I/O 点数，不是 X/Y 上限；软元件范围分两档：R00–R02 是 X0～X1FFF / Y0～Y1FFF，R04 及以上是 X0～X2FFF / Y0～Y2FFF（SH081316CHN-S 0D000）"
+        }
+      }
+    },
+    "R16CPU": {
+      "family": "iQ-R",
+      "source": "iqr-cpu",
+      "facts": {
+        "software": {
+          "value": "GX Works3",
+          "source": "gxw3"
+        },
+        "program_memory": {
+          "value": "160K 步",
+          "source": "iqr-manual"
+        },
+        "sd_slot": {
+          "value": "有",
+          "source": "iqr-cpu"
+        },
+        "ethernet": "100BASE-TX / 10BASE-T",
+        "io_points_xy": {
+          "value": "4096",
+          "source": "iqr-cpu",
+          "note": "物理 I/O 点数，不是 X/Y 上限；软元件范围分两档：R00–R02 是 X0～X1FFF / Y0～Y1FFF，R04 及以上是 X0～X2FFF / Y0～Y2FFF（SH081316CHN-S 0D000）"
+        }
+      }
+    },
+    "R32CPU": {
+      "family": "iQ-R",
+      "source": "iqr-cpu",
+      "facts": {
+        "software": {
+          "value": "GX Works3",
+          "source": "gxw3"
+        },
+        "program_memory": {
+          "value": "320K 步",
+          "source": "iqr-manual"
+        },
+        "sd_slot": {
+          "value": "有",
+          "source": "iqr-cpu"
+        },
+        "ethernet": "100BASE-TX / 10BASE-T",
+        "io_points_xy": {
+          "value": "4096",
+          "source": "iqr-cpu",
+          "note": "物理 I/O 点数，不是 X/Y 上限；软元件范围分两档：R00–R02 是 X0～X1FFF / Y0～Y1FFF，R04 及以上是 X0～X2FFF / Y0～Y2FFF（SH081316CHN-S 0D000）"
+        }
+      }
+    },
+    "R120CPU": {
+      "family": "iQ-R",
+      "source": "iqr-cpu",
+      "facts": {
+        "software": {
+          "value": "GX Works3",
+          "source": "gxw3"
+        },
+        "program_memory": {
+          "value": "1200K 步",
+          "source": "iqr-manual"
+        },
+        "sd_slot": {
+          "value": "有",
+          "source": "iqr-cpu"
+        },
+        "ethernet": "100BASE-TX / 10BASE-T",
+        "io_points_xy": {
+          "value": "4096",
+          "source": "iqr-cpu",
+          "note": "物理 I/O 点数，不是 X/Y 上限；软元件范围分两档：R00–R02 是 X0～X1FFF / Y0～Y1FFF，R04 及以上是 X0～X2FFF / Y0～Y2FFF（SH081316CHN-S 0D000）"
+        }
+      }
+    }
+  }
+}
